@@ -1,141 +1,570 @@
 @import "tailwindcss";
 
-:root {
-  --bg: #0a0a0a;
-  --fg: #f0f0ef;
-  --muted: #888885;
-  --border: #222220;
-  --accent: #a3e635;       /* lime-400 – solid, no gradient */
-  --accent-dim: #1e2d0f;   /* subtle accent bg */
-  --tag-bg: #141413;
-  --surface: #111110;
-}
-
 @theme inline {
-  --color-bg: var(--bg);
-  --color-fg: var(--fg);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
-  --color-accent: var(--accent);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
 }
 
 * {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+html,
+body {
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  background: #000;
+  color: #f2f2f2;
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
 }
 
-/* ── Tags ── */
-.tag {
-  display: inline-block;
-  padding: 4px 10px;
-  background: var(--tag-bg);
-  border: 1px solid var(--border);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
+::selection {
+  background: #2a2a2e;
+  color: #fff;
 }
 
-.tag-accent {
-  display: inline-block;
-  padding: 4px 10px;
-  background: var(--accent-dim);
-  border: 1px solid var(--accent);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-/* ── Buttons ── */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
-  background: var(--accent);
-  color: #0a0a0a;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  border: 1px solid var(--accent);
-  cursor: pointer;
-  transition: opacity 0.15s;
-}
-
-.btn-primary:hover {
-  opacity: 0.85;
-}
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
-  background: transparent;
-  color: var(--fg);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  border: 1px solid var(--border);
-  cursor: pointer;
-  transition: border-color 0.15s;
-}
-
-.btn-secondary:hover {
-  border-color: var(--fg);
-}
-
-/* ── Canvas background ── */
-#bg-canvas {
+/* ══ One black screen, nothing scrolls ═══════════════════════════════ */
+.stage {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.45;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 28px 36px;
+  background: #000;
+  color: #f2f2f2;
+  overflow: hidden;
 }
 
-/* ── Everything else above canvas ── */
-.site-content {
+/* The AKN mark from the favicon, diagonal and barely visible. */
+.stage-watermark {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  font-size: 46vmax;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: #0b7fa8;
+  opacity: 0.08;
+  transform: translate(-50%, -50%) rotate(-50deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+.stage-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  color: #6b6b6b;
+  animation: stage-fade 1.4s 0.5s ease both;
+}
+
+.stage-brand {
+  color: #f2f2f2;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.stage-link {
+  transition: color 0.25s ease;
+}
+.stage-link:hover {
+  color: #f2f2f2;
+}
+
+.stage-center {
   position: relative;
   z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(32px, 6vw, 120px);
+  width: 100%;
+  max-width: 1180px;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 0 clamp(0px, 3vw, 48px);
 }
 
-/* ── Accent number style ── */
-.accent-num {
-  color: var(--accent);
-  font-family: var(--font-geist-mono), monospace;
+.app-logo {
+  flex-shrink: 0;
+  border-radius: 23%;
+}
+
+/* ── Hero copy (left) ── */
+.hero-copy {
+  max-width: 680px;
+  animation: stage-fade 1.4s 0.3s ease both;
+}
+
+.hero-title {
+  margin-bottom: 28px;
+  font-size: clamp(40px, 4.4vw, 68px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: #f2f2f2;
+}
+
+.hero-title-dim {
+  color: #55555a;
+}
+
+.hero-lead {
+  max-width: 440px;
+  margin-bottom: 40px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #8a8a8f;
+}
+
+.hero-cta {
+  display: inline-flex;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: #f2f2f2;
+  color: #000;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.hero-cta:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.hero-credit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  margin-top: 56px;
+  font-size: 14px;
+  color: #77777c;
+  transition: color 0.25s ease;
+}
+.hero-credit strong {
+  font-weight: 500;
+  color: #f2f2f2;
+}
+.hero-credit:hover {
+  color: #b0b0b5;
+}
+
+.hero-credit-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hero-credit-stat {
+  font-size: 13px;
+  font-weight: 500;
+  color: #c8c8cc;
+}
+
+/* ── Phone showcase (right) ── */
+.showcase {
+  /* Phone height drives every other measurement so it scales as one piece. */
+  --ph: min(62dvh, 600px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+.stage-glow {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: min(80vmin, 760px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 255, 255, 0.075),
+    rgba(255, 255, 255, 0.02) 55%,
+    transparent
+  );
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.phone-float {
+  animation:
+    phone-rise 1.6s cubic-bezier(0.22, 1, 0.36, 1) both,
+    phone-float 9s 1.6s ease-in-out infinite;
+}
+
+/* Phone and scroll arrow share this tilted plane. */
+.phone-plane {
+  position: relative;
+  transform: perspective(2200px) rotateX(10deg) rotateY(-18deg) rotateZ(9deg);
+  transform-style: preserve-3d;
+}
+
+.phone {
+  position: relative;
+  height: var(--ph);
+  aspect-ratio: 1170 / 2532;
+  padding: calc(var(--ph) * 0.014);
+  border-radius: calc(var(--ph) * 0.082);
+  background: linear-gradient(140deg, #4a4a4d 0%, #1d1d1f 22%, #0b0b0c 55%, #2b2b2e 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 0 0 calc(var(--ph) * 0.006) #050505,
+    0 60px 120px -30px rgba(0, 0, 0, 1);
+}
+
+/* Side buttons */
+.phone::before,
+.phone::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #2c2c2e, #4a4a4d);
+}
+.phone::before {
+  right: -3px;
+  top: 27%;
+  height: 13%;
+}
+.phone::after {
+  left: -3px;
+  top: 20%;
+  height: 7%;
+  box-shadow: 0 calc(var(--ph) * 0.1) 0 #3a3a3c;
+}
+
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--ph) * 0.07);
+  background: #060607;
+}
+
+/* One project per screen; the wheel or a swipe snaps to the next. */
+.phone-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  outline: none;
+}
+.phone-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.phone-page {
+  position: relative;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.phone-shot {
+  object-fit: cover;
+  object-position: top;
+}
+
+.phone-island {
+  position: absolute;
+  z-index: 2;
+  top: 1.6%;
+  left: 50%;
+  width: 30%;
+  height: 3.2%;
+  border-radius: 999px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.phone-sheen {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.04) 28%,
+    transparent 42%
+  );
+}
+
+/* ── Scroll arrow beside the phone ── */
+.scroll-cue {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + var(--ph) * 0.07);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 8px;
+  border: 0;
+  background: none;
+  color: #a5a5aa;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color 0.25s ease;
+}
+.scroll-cue:hover {
+  color: #fff;
+}
+
+.scroll-cue-label {
+  writing-mode: vertical-rl;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.scroll-cue-arrow {
+  width: calc(var(--ph) * 0.039);
+  height: calc(var(--ph) * 0.26);
+  overflow: visible;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* On the last project the arrow turns around — back to the top. */
+.scroll-cue[data-up] .scroll-cue-arrow {
+  transform: rotate(180deg);
+}
+
+.scroll-cue-dot {
+  animation: cue-dot 2.2s ease-in-out infinite;
+}
+
+/* ── Caption under the phone ── */
+.showcase-caption {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 13px;
+  animation: stage-fade 1.4s 0.9s ease both;
+}
+
+.showcase-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 150px;
+  color: #c8c8cc;
+  transition: color 0.25s ease;
+}
+.showcase-link:hover {
+  color: #fff;
+}
+
+.showcase-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.showcase-dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #3a3a3c;
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+.showcase-dot[aria-current="true"] {
+  width: 18px;
+  background: #f2f2f2;
+}
+
+/* ── Project strip — endless, slow, pauses on hover ── */
+.strip {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  margin: 0 -36px;
+  padding: 6px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  animation: stage-fade 1.4s 0.8s ease both;
+}
+
+.strip-track {
+  display: flex;
+  width: max-content;
+  animation: strip-slide 60s linear infinite;
+}
+.strip:hover .strip-track {
+  animation-play-state: paused;
+}
+
+.strip-half {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.strip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 28px;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  color: #6b6b6b;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+.strip-link:hover,
+.strip-link:focus-visible {
+  color: #f2f2f2;
+}
+
+.strip-arrow {
   font-size: 11px;
+  opacity: 0.6;
 }
 
-/* ── Hover row ── */
-.row-hover {
-  transition: background 0.15s;
-}
-.row-hover:hover {
-  background: var(--surface);
+/* ── Keyframes ── */
+@keyframes strip-slide {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
-/* ── Typewriter cursor blink ── */
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
+@keyframes cue-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(120px);
+    opacity: 0;
+  }
+}
+
+@keyframes phone-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes phone-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes stage-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Narrow screens: copy on top, phone below — still one screen, no scroll. */
+@media (max-width: 900px) {
+  .stage-center {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    justify-items: center;
+    gap: 20px;
+    padding: 20px 0 0;
+    text-align: center;
+  }
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero-title {
+    margin-bottom: 12px;
+    font-size: clamp(30px, 8.5vw, 52px);
+  }
+  .hero-lead {
+    margin-bottom: 18px;
+    font-size: 14px;
+  }
+  .hero-cta {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+  .hero-credit {
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 12px;
+    text-align: left;
+  }
+  .hero-credit .app-logo {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  .hero-credit-stat {
+    font-size: 12px;
+  }
+  .showcase {
+    --ph: min(36dvh, 85vw);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .stage {
+    padding: 20px 16px;
+  }
+  .stage-bar {
+    font-size: 12px;
+  }
+  .strip {
+    margin: 0 -16px;
+  }
+}
+
+/* ── Respect reduced-motion preferences ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  /* Keep the project strip still instead of jumping to its end. */
+  .strip-track {
+    animation: none !important;
+  }
 }

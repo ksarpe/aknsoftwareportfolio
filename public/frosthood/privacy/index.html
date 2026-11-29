@@ -1,0 +1,545 @@
+<!doctype html>
+<!-- Frosthood privacy policy. Self-contained on purpose (font, styles and the language switch are inline), so this one
+     file can be published anywhere: as site/privacy/ with the rest of the site or alone, e.g. aknsoftware.com/frosthood/privacy/.
+     Source text: docs/sklep/polityka-prywatnosci.md. Change both together, and before any release that changes the SDKs or
+     the data they get (AdMob and RevenueCat since 2026-11-02). -->
+<html lang="en"
+      data-title-pl="Polityka prywatności – Frosthood"
+      data-title-en="Privacy Policy – Frosthood"
+      data-desc-pl="Polityka prywatności gry Frosthood na Androida i iOS: postęp zostaje na urządzeniu, reklamy Google AdMob za zgodą, zakupy przez RevenueCat."
+      data-desc-en="Privacy policy of Frosthood for Android and iOS: progress stays on your device, Google AdMob ads with consent, purchases through RevenueCat.">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Privacy Policy – Frosthood</title>
+    <meta name="description" content="Privacy policy of Frosthood for Android and iOS: progress stays on your device, Google AdMob ads with consent, purchases through RevenueCat.">
+    <meta name="theme-color" content="#05080f">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='i' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%238fd0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23i)' stroke-width='4.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath id='a' d='M32 24V5M32 13l-6.5-5.5M32 13l6.5-5.5M32 19.5l-5-3.5M32 19.5l5-3.5'/%3E%3Cuse href='%23a' transform='rotate(60 32 32)'/%3E%3Cuse href='%23a' transform='rotate(120 32 32)'/%3E%3Cuse href='%23a' transform='rotate(180 32 32)'/%3E%3Cuse href='%23a' transform='rotate(240 32 32)'/%3E%3Cuse href='%23a' transform='rotate(300 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='8.5' fill='%23ffb547'/%3E%3C/svg%3E">
+    <script>
+        // Language before the first paint: ?lang= wins, then the remembered choice, then the browser (Polish -> pl).
+        (function () { var d = document.documentElement, l = null; try { var q = /[?&]lang=(pl|en)\b/.exec(location.search); l = q ? q[1] : localStorage.getItem("wc-lang"); } catch (e) {} if (l !== "pl" && l !== "en") { var n = (navigator.languages && navigator.languages[0]) || navigator.language || "en"; l = /^pl\b/i.test(n) ? "pl" : "en"; } d.lang = l; })();
+    </script>
+    <style>
+        @font-face
+        {
+            font-family: "Nunito";
+            src: url("data:font/woff;base64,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") format("woff");
+            font-weight: 800 900;
+            font-display: swap;
+        }
+
+        :root
+        {
+            color-scheme: dark;
+            --bg: #05080f;
+            --panel: rgba(255, 255, 255, 0.035);
+            --line: rgba(190, 215, 255, 0.11);
+            --ink: #eef4fc;
+            --ink-2: #b9c6d8;
+            --ink-3: #8090a7;
+            --ember: #ff7a2f;
+            --ember-2: #ffb547;
+            --ice: #9adfff;
+            --display: "Nunito", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+            --text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --gutter: clamp(16px, 4vw, 40px);
+        }
+
+        html[lang="pl"] [lang="en"],
+        html[lang="en"] [lang="pl"] { display: none !important; }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+        body
+        {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(900px 520px at 85% -120px, rgba(255, 122, 47, 0.16), transparent 70%),
+                radial-gradient(700px 480px at -10% 30%, rgba(154, 223, 255, 0.07), transparent 70%),
+                var(--bg);
+            color: var(--ink);
+            font-family: var(--text);
+            font-size: 17px;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: var(--ice); text-underline-offset: 3px; overflow-wrap: anywhere; }
+        a:hover { color: #fff; }
+        ::selection { background: rgba(255, 122, 47, 0.45); color: #fff; }
+        :focus-visible { outline: 2px solid var(--ember-2); outline-offset: 3px; border-radius: 8px; }
+
+        .nav
+        {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px var(--gutter);
+            background: rgba(5, 8, 15, 0.74);
+            -webkit-backdrop-filter: blur(14px) saturate(1.2);
+            backdrop-filter: blur(14px) saturate(1.2);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .brand
+        {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink);
+            font-family: var(--display);
+            font-weight: 900;
+            font-size: 19px;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+        }
+        .brand svg { width: 30px; height: 30px; flex: none; }
+
+        .lang-switch
+        {
+            display: inline-flex;
+            padding: 3px;
+            border-radius: 999px;
+            box-shadow: inset 0 0 0 1px var(--line);
+        }
+        .lang-switch button
+        {
+            border: 0;
+            border-radius: 999px;
+            padding: 5px 12px;
+            background: transparent;
+            color: var(--ink-3);
+            font-family: var(--display);
+            font-weight: 900;
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            cursor: pointer;
+        }
+        .lang-switch button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.1); color: var(--ink); }
+
+        .doc
+        {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 64px var(--gutter) 88px;
+        }
+
+        .doc-kicker
+        {
+            margin: 0 0 10px;
+            font-family: var(--display);
+            font-weight: 800;
+            font-size: 12px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--ice);
+        }
+
+        .doc h1
+        {
+            margin: 0;
+            font-family: var(--display);
+            font-weight: 900;
+            font-size: clamp(34px, 6vw, 58px);
+            line-height: 1.05;
+            text-wrap: balance;
+        }
+
+        .doc-meta { margin: 16px 0 0; color: var(--ink-3); font-size: 15px; }
+
+        .doc-lead
+        {
+            margin: 0 0 16px;
+            padding: 18px 20px;
+            border-radius: 18px;
+            background: rgba(255, 181, 71, 0.07);
+            box-shadow: inset 0 0 0 1px rgba(255, 181, 71, 0.22);
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--ink);
+        }
+
+        .prose { color: var(--ink-2); }
+        .prose h2
+        {
+            margin: 44px 0 12px;
+            font-family: var(--display);
+            font-weight: 900;
+            font-size: clamp(21px, 3vw, 26px);
+            line-height: 1.25;
+            color: var(--ink);
+        }
+        .prose p { margin: 0 0 16px; }
+        .prose ul { margin: 0 0 18px; padding-left: 22px; }
+        .prose li { margin: 6px 0; }
+        .prose li::marker { color: var(--ember-2); }
+        .prose strong { color: var(--ink); font-weight: 700; }
+        .prose code
+        {
+            font-size: 0.9em;
+            padding: 2px 6px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--ink);
+        }
+
+        .footer
+        {
+            border-top: 1px solid var(--line);
+            background: rgba(4, 6, 11, 0.7);
+            padding: 26px var(--gutter) 30px;
+            font-size: 14px;
+            color: var(--ink-3);
+        }
+        .footer-row
+        {
+            max-width: 780px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px 20px;
+        }
+        .footer a { color: var(--ink-3); }
+        .footer a:hover { color: var(--ink); }
+
+        @media (max-width: 480px)
+        {
+            body { font-size: 16px; }
+            .doc { padding-top: 40px; }
+            .brand { font-size: 17px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="nav">
+        <span class="brand">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                    <linearGradient id="i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#8fd0ff"/></linearGradient>
+                    <radialGradient id="f" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#ffb547"/><stop offset="1" stop-color="#ff6a1f"/></radialGradient>
+                </defs>
+                <g fill="none" stroke="url(#i)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path id="a" d="M32 24V5M32 13l-6.5-5.5M32 13l6.5-5.5M32 19.5l-5-3.5M32 19.5l5-3.5"/>
+                    <use href="#a" transform="rotate(60 32 32)"/>
+                    <use href="#a" transform="rotate(120 32 32)"/>
+                    <use href="#a" transform="rotate(180 32 32)"/>
+                    <use href="#a" transform="rotate(240 32 32)"/>
+                    <use href="#a" transform="rotate(300 32 32)"/>
+                </g>
+                <circle cx="32" cy="32" r="8.5" fill="url(#f)"/>
+            </svg>
+            <span>FROSTHOOD</span>
+        </span>
+        <div class="lang-switch" role="group" aria-label="Język / Language">
+            <button type="button" data-set-lang="pl" aria-pressed="false">PL</button>
+            <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+    </header>
+
+    <main class="doc">
+        <article lang="pl">
+            <p class="doc-kicker">Frosthood · Android i iOS</p>
+            <h1>Polityka prywatności gry Frosthood</h1>
+            <p class="doc-meta">Ostatnia aktualizacja: 2 listopada 2026</p>
+
+            <div class="prose">
+                <h2>1. Kto odpowiada za grę</h2>
+                <p>Grę Frosthood na Androida i iOS (identyfikator <code>com.aknsoftware.wildcamp</code>) wydaje
+                    <strong>AKN Software Kasper Janowski</strong>, ul. Maczka 8, 94-328 Łódź, NIP 7272900394 („my”).
+                    Kontakt w sprawach prywatności: <a href="mailto:hello@aknsoftware.com">hello@aknsoftware.com</a>.</p>
+
+                <h2>2. W skrócie</h2>
+                <p class="doc-lead">Gra nie ma konta ani logowania, a postęp zapisuje w pamięci Twojego urządzenia. Nie mamy własnych
+                    serwerów i nie zbieramy Twoich danych u siebie. Frosthood jest darmowy dzięki reklamom i zakupom w grze.
+                    Obsługują je dwie firmy: <strong>Google AdMob</strong> (reklamy) i <strong>RevenueCat</strong> (zakupy). Dostają
+                    tylko dane potrzebne do swojej pracy. Reklamy dopasowane do Ciebie pokazujemy tylko za Twoją zgodą.</p>
+
+                <h2>3. Co gra zapisuje na Twoim urządzeniu</h2>
+                <p>Na urządzeniu, w pamięci aplikacji, gra przechowuje:</p>
+                <ul>
+                    <li>postęp gry: surowce, budynki i ich poziomy, ulepszenia, misje i przedmioty, klejnoty, nagrody dzienne;</li>
+                    <li>ustawienia: język, muzykę, dźwięki i wibracje;</li>
+                    <li>krótką notatkę o zakupie w toku, żeby zakup nie przepadł, gdy gra zamknie się w trakcie płatności;</li>
+                    <li>Twoją decyzję o zgodzie na reklamy (zapisuje ją narzędzie zgód Google).</li>
+                </ul>
+                <p>Te dane nie trafiają do nas.</p>
+
+                <h2>4. Reklamy (Google AdMob)</h2>
+                <p>Gra pokazuje reklamy z nagrodą, które włączasz sam, oraz co jakiś czas reklamy pełnoekranowe (wyłącza je
+                    zakup „Bez reklam”). Dostarcza je <strong>Google AdMob</strong>: w EOG i Szwajcarii Google Ireland Limited,
+                    w pozostałych krajach Google LLC.</p>
+                <p><strong>Jakie dane dostaje Google:</strong></p>
+                <ul>
+                    <li>identyfikator reklamowy urządzenia (na Androidzie identyfikator wyświetlania reklam, na iOS IDFA, ale
+                        tylko jeśli zezwolisz na śledzenie) oraz App Set ID;</li>
+                    <li>adres IP, z którego Google ustala przybliżoną lokalizację (kraj, region);</li>
+                    <li>informacje o urządzeniu i systemie: model, wersję systemu, język;</li>
+                    <li>interakcje z reklamami: wyświetlenia, obejrzenia do końca, kliknięcia;</li>
+                    <li>dane diagnostyczne narzędzia reklam: awarie i wydajność.</li>
+                </ul>
+                <p><strong>Po co:</strong> żeby wyświetlić reklamę, policzyć wyświetlenia, zapobiegać oszustwom reklamowym oraz,
+                    jeśli się zgodzisz, dopasować reklamy do Ciebie. Treść reklam ograniczamy do odpowiedniej dla każdego
+                    (kategoria PG).</p>
+                <p><strong>Podstawa prawna i zgoda:</strong> na reklamy dopasowane do Ciebie i na dostęp do identyfikatora
+                    reklamowego prosimy o zgodę (art. 6 ust. 1 lit. a RODO). W EOG, Wielkiej Brytanii i Szwajcarii przy pierwszym
+                    wejściu na główną mapę pokazuje się formularz zgody Google. Jeśli się nie zgodzisz, Google może pokazywać
+                    reklamy niedopasowane albo ograniczone, a gra działa tak samo. Wyświetlanie takich reklam i ochrona przed
+                    oszustwami to nasz prawnie uzasadniony interes: finansowanie darmowej gry (art. 6 ust. 1 lit. f RODO).</p>
+                <p><strong>Jak zmienić zdanie:</strong></p>
+                <ul>
+                    <li>zgodę z formularza zmienisz w grze: Ustawienia → ZGODY REKLAM (przycisk pokazuje się tam, gdzie wymaga
+                        tego prawo);</li>
+                    <li>na iOS zgodę na śledzenie zmienisz w Ustawieniach iPhone’a: Prywatność i ochrona → Śledzenie;</li>
+                    <li>na Androidzie identyfikator reklamowy usuniesz albo zresetujesz w ustawieniach systemu: Google → Reklamy
+                        (albo Prywatność → Reklamy).</li>
+                </ul>
+                <p>Więcej: <a href="https://policies.google.com/technologies/partner-sites">jak Google wykorzystuje dane z
+                    aplikacji partnerów</a> i <a href="https://policies.google.com/privacy">polityka prywatności Google</a>.</p>
+
+                <h2>5. Zakupy w grze (Google Play, App Store, RevenueCat)</h2>
+                <p>Płatność obsługuje Google Play albo Apple App Store, według własnych zasad prywatności. My nie widzimy danych
+                    Twojej karty, imienia, nazwiska ani adresu e-mail.</p>
+                <p>Do sprawdzania i przywracania zakupów używamy usługi <strong>RevenueCat, Inc.</strong> (USA). RevenueCat dostaje:</p>
+                <ul>
+                    <li>losowy identyfikator użytkownika, który nadaje sam RevenueCat (nie zawiera imienia ani adresu e-mail);</li>
+                    <li>historię zakupów w grze: produkt, cenę, walutę, datę i identyfikator transakcji ze sklepu;</li>
+                    <li>podstawowe informacje o urządzeniu i aplikacji: system, wersję gry, kraj sklepu, oraz adres IP przy połączeniu.</li>
+                </ul>
+                <p>Nie przekazujemy RevenueCat identyfikatora reklamowego.</p>
+                <p><strong>Po co:</strong> żeby przyznać kupione klejnoty i przedmioty, przywrócić zakupy na zawsze („Bez reklam”,
+                    „Złote narzędzia”), wykryć nadużycia i znać wyniki sprzedaży. <strong>Podstawa prawna:</strong> wykonanie umowy,
+                    czyli dostarczenie tego, co kupujesz (art. 6 ust. 1 lit. b RODO), a dla statystyk i wykrywania nadużyć nasz
+                    prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).</p>
+                <p>Więcej: <a href="https://www.revenuecat.com/privacy">polityka prywatności RevenueCat</a>.</p>
+
+                <h2>6. Przekazywanie danych poza EOG</h2>
+                <p>Google i RevenueCat mogą przetwarzać dane w Stanach Zjednoczonych i innych krajach poza Europejskim Obszarem
+                    Gospodarczym. Robią to na podstawie standardowych klauzul umownych Komisji Europejskiej albo programu
+                    EU-U.S. Data Privacy Framework.</p>
+
+                <h2>7. Jak długo</h2>
+                <p>Sami nie przechowujemy Twoich danych na żadnym serwerze. Google przechowuje dane reklamowe według swoich
+                    zasad. RevenueCat przechowuje historię zakupów tak długo, jak trzeba, żeby dało się przywrócić zakupy, oraz tak
+                    długo, jak wymagają przepisy podatkowe i rachunkowe.</p>
+
+                <h2>8. Uprawnienia</h2>
+                <ul>
+                    <li>internet i stan sieci: do pobierania reklam i sprawdzania zakupów;</li>
+                    <li>płatności w Google Play (<code>com.android.vending.BILLING</code>): do zakupów w grze na Androidzie;</li>
+                    <li>identyfikator wyświetlania reklam (<code>AD_ID</code>, Android): do reklam, jak w punkcie 4;</li>
+                    <li>na iOS gra pyta o zgodę na śledzenie (App Tracking Transparency); bez niej IDFA nie jest używany;</li>
+                    <li>wibracje: do lekkich sygnałów w czasie gry (wyłączysz je w ustawieniach gry).</li>
+                </ul>
+                <p>Gra nie prosi o dostęp do lokalizacji GPS, aparatu, mikrofonu, kontaktów, zdjęć ani plików.</p>
+
+                <h2>9. Kopia zapasowa urządzenia</h2>
+                <p>Jeśli masz włączoną kopię zapasową, system może zapisać dane gry (postęp i ustawienia) w kopii na
+                    Twoim koncie (Android: konto Google, iOS: iCloud) i przywrócić je na nowym urządzeniu. Tą kopią
+                    zarządza Google albo Apple na Twoim koncie; my nie mamy do niej dostępu.</p>
+
+                <h2>10. Linki</h2>
+                <p>Przyciski z linkami w ustawieniach (np. do tej polityki) otwierają przeglądarkę. Strona, którą
+                    odwiedzisz, ma własne zasady prywatności.</p>
+
+                <h2>11. Twoje prawa</h2>
+                <p>Masz prawo do dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i
+                    przeniesienia, prawo sprzeciwu wobec przetwarzania na podstawie uzasadnionego interesu oraz prawo wycofania
+                    zgody w każdej chwili (wycofanie nie zmienia tego, co działo się wcześniej). Możesz też złożyć skargę do
+                    Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).</p>
+                <p>Nie znamy Twojego imienia ani adresu e-mail, więc przy sprawie dotyczącej zakupów podaj nam numer zamówienia
+                    z potwierdzenia Google Play albo Apple. Na tej podstawie poprosimy RevenueCat o wydanie albo usunięcie danych.
+                    Dane reklamowe kontrolujesz narzędziami z punktu 4.</p>
+
+                <h2>12. Usunięcie danych</h2>
+                <p>Dane gry na urządzeniu usuniesz, odinstalowując grę albo (na Androidzie) czyszcząc jej dane w ustawieniach
+                    systemu. Sam postęp możesz też wyzerować w grze: Ustawienia → RESETUJ. Usunięcie historii zakupów z RevenueCat:
+                    napisz do nas jak w punkcie 11.</p>
+
+                <h2>13. Dzieci</h2>
+                <p>Gra nie jest skierowana do dzieci poniżej 13 roku życia i świadomie nie zbieramy ich danych.</p>
+
+                <h2>14. Zmiany</h2>
+                <p>Jeśli zmienimy usługi, z których korzysta gra, albo zakres danych, zaktualizujemy tę politykę przed
+                    udostępnieniem takiej wersji gry. Data na górze strony pokazuje ostatnią zmianę.</p>
+
+                <h2>15. Kontakt</h2>
+                <p>AKN Software Kasper Janowski, ul. Maczka 8, 94-328 Łódź, e-mail:
+                    <a href="mailto:hello@aknsoftware.com">hello@aknsoftware.com</a>.</p>
+            </div>
+        </article>
+
+        <article lang="en">
+            <p class="doc-kicker">Frosthood · Android &amp; iOS</p>
+            <h1>Frosthood Privacy Policy</h1>
+            <p class="doc-meta">Last updated: November 2, 2026</p>
+
+            <div class="prose">
+                <h2>1. Who is responsible for the game</h2>
+                <p>Frosthood for Android and iOS (package <code>com.aknsoftware.wildcamp</code>) is published by
+                    <strong>AKN Software Kasper Janowski</strong>, ul. Maczka 8, 94-328 Łódź, Poland, tax ID (NIP)
+                    7272900394 ("we"). Privacy contact: <a href="mailto:hello@aknsoftware.com">hello@aknsoftware.com</a>.</p>
+
+                <h2>2. In short</h2>
+                <p class="doc-lead">The game has no account or sign-in, and it saves your progress on your device. We have no servers of our
+                    own and we do not collect your data ourselves. Frosthood is free thanks to ads and in-game purchases. Two
+                    companies run them: <strong>Google AdMob</strong> (ads) and <strong>RevenueCat</strong> (purchases). They get
+                    only the data they need for that. We show ads tailored to you only with your consent.</p>
+
+                <h2>3. What the game stores on your device</h2>
+                <p>On your device, in the app's own storage, the game keeps:</p>
+                <ul>
+                    <li>your progress: resources, buildings and their levels, upgrades, quests and items, gems, daily rewards;</li>
+                    <li>your settings: language, music, sound and vibration;</li>
+                    <li>a short note about a purchase in progress, so that a purchase is not lost if the game closes during payment;</li>
+                    <li>your ad consent choice (saved by Google's consent tool).</li>
+                </ul>
+                <p>This data does not reach us.</p>
+
+                <h2>4. Ads (Google AdMob)</h2>
+                <p>The game shows rewarded ads that you choose to watch, and now and then full-screen ads (the "No Ads" purchase
+                    turns them off). They are served by <strong>Google AdMob</strong>: Google Ireland Limited in the EEA and
+                    Switzerland, Google LLC elsewhere.</p>
+                <p><strong>What data Google receives:</strong></p>
+                <ul>
+                    <li>your device's advertising identifier (the advertising ID on Android, the IDFA on iOS, the latter only if
+                        you allow tracking) and the App Set ID;</li>
+                    <li>your IP address, from which Google estimates your approximate location (country, region);</li>
+                    <li>device and system information: model, system version, language;</li>
+                    <li>interactions with ads: views, completed views, clicks;</li>
+                    <li>diagnostic data of the ad tool: crashes and performance.</li>
+                </ul>
+                <p><strong>Why:</strong> to show an ad, count views, prevent ad fraud and, if you agree, tailor ads to you. We limit
+                    ad content to what suits everyone (rating PG).</p>
+                <p><strong>Legal basis and consent:</strong> we ask for your consent to ads tailored to you and to the use of the
+                    advertising identifier (Art. 6(1)(a) GDPR). In the EEA, the UK and Switzerland, Google's consent form appears
+                    the first time you enter the main map. If you decline, Google may show non-personalized or limited ads, and
+                    the game works the same. Showing such ads and preventing fraud is our legitimate interest: funding a free game
+                    (Art. 6(1)(f) GDPR).</p>
+                <p><strong>How to change your mind:</strong></p>
+                <ul>
+                    <li>change your consent in the game: Settings → AD CONSENT (the button appears where the law requires it);</li>
+                    <li>on iOS, change tracking permission in the iPhone Settings: Privacy &amp; Security → Tracking;</li>
+                    <li>on Android, delete or reset the advertising ID in the system settings: Google → Ads (or Privacy → Ads).</li>
+                </ul>
+                <p>More: <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps
+                    that use its services</a> and <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+
+                <h2>5. In-game purchases (Google Play, App Store, RevenueCat)</h2>
+                <p>Payments are handled by Google Play or the Apple App Store under their own privacy policies. We never see your
+                    card details, name or e-mail address.</p>
+                <p>To verify and restore purchases we use <strong>RevenueCat, Inc.</strong> (USA). RevenueCat receives:</p>
+                <ul>
+                    <li>a random user identifier that RevenueCat creates itself (it contains no name or e-mail address);</li>
+                    <li>your in-game purchase history: product, price, currency, date and the store's transaction ID;</li>
+                    <li>basic device and app information: system, game version, store country, and your IP address when connecting.</li>
+                </ul>
+                <p>We do not share the advertising identifier with RevenueCat.</p>
+                <p><strong>Why:</strong> to grant the gems and items you buy, restore permanent purchases ("No Ads", "Golden
+                    Tools"), detect abuse and know our sales figures. <strong>Legal basis:</strong> performance of a contract, that
+                    is delivering what you buy (Art. 6(1)(b) GDPR), and our legitimate interest for statistics and abuse detection
+                    (Art. 6(1)(f) GDPR).</p>
+                <p>More: <a href="https://www.revenuecat.com/privacy">RevenueCat's privacy policy</a>.</p>
+
+                <h2>6. Transfers outside the EEA</h2>
+                <p>Google and RevenueCat may process data in the United States and other countries outside the European Economic
+                    Area, based on the European Commission's standard contractual clauses or the EU-U.S. Data Privacy Framework.</p>
+
+                <h2>7. How long</h2>
+                <p>We do not keep your data on any server ourselves. Google keeps ad data under its own rules. RevenueCat keeps
+                    purchase history for as long as needed to restore purchases and as long as tax and accounting laws require.</p>
+
+                <h2>8. Permissions</h2>
+                <ul>
+                    <li>internet and network state: to load ads and verify purchases;</li>
+                    <li>Google Play billing (<code>com.android.vending.BILLING</code>): for in-game purchases on Android;</li>
+                    <li>advertising ID (<code>AD_ID</code>, Android): for ads, as in section 4;</li>
+                    <li>on iOS the game asks for permission to track (App Tracking Transparency); without it the IDFA is not used;</li>
+                    <li>vibration: for light feedback during play (you can turn it off in the game settings).</li>
+                </ul>
+                <p>The game does not ask for access to your GPS location, camera, microphone, contacts, photos or files.</p>
+
+                <h2>9. Device backup</h2>
+                <p>If backup is turned on, the system may save the game's data (progress and settings) in a backup on
+                    your account (Android: your Google account, iOS: iCloud) and restore it on a new device. That backup
+                    is managed by Google or Apple on your account; we have no access to it.</p>
+
+                <h2>10. Links</h2>
+                <p>Link buttons in the settings (such as the one to this policy) open your browser. The website you visit
+                    has its own privacy rules.</p>
+
+                <h2>11. Your rights</h2>
+                <p>You have the right to access, rectify, erase, restrict and port your data, to object to processing based on
+                    legitimate interest, and to withdraw your consent at any time (this does not affect what happened before).
+                    You can also lodge a complaint with a data protection authority; ours is the President of the Personal Data
+                    Protection Office (UODO), ul. Stawki 2, 00-193 Warsaw, Poland.</p>
+                <p>We do not know your name or e-mail address, so for a request about purchases please send us the order number
+                    from your Google Play or Apple receipt. With it we will ask RevenueCat to provide or delete the data. You
+                    control ad data with the tools in section 4.</p>
+
+                <h2>12. Deleting your data</h2>
+                <p>You can delete the game's data on your device by uninstalling the game or (on Android) by clearing its data in
+                    the system settings. You can also reset your progress in the game: Settings → RESET. To delete your purchase
+                    history at RevenueCat, write to us as in section 11.</p>
+
+                <h2>13. Children</h2>
+                <p>The game is not directed at children under 13, and we do not knowingly collect their data.</p>
+
+                <h2>14. Changes</h2>
+                <p>If we change the services the game uses or the data involved, we will update this policy before that version
+                    of the game is released. The date at the top shows the latest change.</p>
+
+                <h2>15. Contact</h2>
+                <p>AKN Software Kasper Janowski, ul. Maczka 8, 94-328 Łódź, Poland, e-mail:
+                    <a href="mailto:hello@aknsoftware.com">hello@aknsoftware.com</a>.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-row">
+            <span>© 2026 AKN Software Kasper Janowski</span>
+            <a href="mailto:hello@aknsoftware.com">hello@aknsoftware.com</a>
+        </div>
+    </footer>
+
+    <script>
+        // The PL / EN switch: swaps the visible article, the title and the description, and remembers the choice.
+        (function ()
+        {
+            var doc = document.documentElement;
+
+            function setLang(lang, remember)
+            {
+                if (lang !== "pl" && lang !== "en") return;
+                doc.lang = lang;
+                document.title = doc.getAttribute("data-title-" + lang);
+                document.querySelector('meta[name="description"]').setAttribute("content", doc.getAttribute("data-desc-" + lang));
+                var buttons = document.querySelectorAll("[data-set-lang]");
+                for (var i = 0; i < buttons.length; i++)
+                    buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-set-lang") === lang ? "true" : "false");
+                if (remember)
+                {
+                    try { localStorage.setItem("wc-lang", lang); } catch (e) { /* private mode: the choice lasts this page */ }
+                }
+            }
+
+            document.addEventListener("click", function (e)
+            {
+                var b = e.target.closest && e.target.closest("[data-set-lang]");
+                if (b) setLang(b.getAttribute("data-set-lang"), true);
+            });
+
+            setLang(doc.lang, false);
+        })();
+    </script>
+</body>
+</html>

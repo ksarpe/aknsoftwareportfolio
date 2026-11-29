@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+/** One clean grotesk for the whole page — nothing else competes with the phone. */
+const body = Geist({
+  variable: "--font-body",
+  subsets: ["latin", "latin-ext"],
 });
 
 export const metadata: Metadata = {
-  title: "AKN Software — High-Performance Engineering",
+  title: "AKN Software - High-Performance Engineering",
   description:
     "AKN Software is a modern technology company specializing in high-performance software and scalable SaaS applications, built on expert engineering and personal values.",
   openGraph: {
@@ -29,10 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable}`}
-    >
+    <html lang="en" className={body.variable}>
       <body>{children}</body>
     </html>
   );
