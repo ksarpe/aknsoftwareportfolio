@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import AppLogo from "./AppLogo";
-import { PROJECTS } from "./projects";
+import { PROJECTS, linkProps } from "./projects";
 
 /** Minimum gap between page-wheel flips, so one trackpad swipe moves one screen. */
 const WHEEL_LOCK_MS = 700;
@@ -124,8 +124,7 @@ export default function PhoneShowcase() {
         <a
           className="showcase-link"
           href={current.href}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...linkProps(current.href)}
         >
           <AppLogo project={current} size={22} />
           {current.name} <span aria-hidden="true">↗</span>

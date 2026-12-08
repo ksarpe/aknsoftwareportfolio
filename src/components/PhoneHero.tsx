@@ -1,6 +1,6 @@
 import AppLogo from "./AppLogo";
 import PhoneShowcase from "./PhoneShowcase";
-import { PROJECTS } from "./projects";
+import { PROJECTS, linkProps } from "./projects";
 
 /** Copies of the list inside one half of the strip — wide enough for any screen. */
 const REPEAT = 5;
@@ -15,8 +15,7 @@ function ProjectStrip() {
           <a
             key={`${copy}-${r}-${p.name}`}
             href={p.href}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...linkProps(p.href)}
             className="strip-link"
             aria-hidden={isFirst ? undefined : true}
             tabIndex={isFirst ? undefined : -1}
