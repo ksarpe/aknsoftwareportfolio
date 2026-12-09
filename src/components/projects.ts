@@ -1,4 +1,4 @@
-/** My projects — shown in the phone and linked from the bottom strip. */
+/** My projects, in the order the phone scrolls through them. */
 export const PROJECTS = [
   {
     name: "Beezz.app",
@@ -23,6 +23,12 @@ export const PROJECTS = [
     href: "https://skinsoclean.com",
     shot: "/work/skinsoclean/mobile-1.png",
     logo: "/logos/skinsoclean.svg",
+  },
+  {
+    name: "kasperjanowski.pl",
+    href: "https://kasperjanowski.pl",
+    shot: "/work/kasperjanowski/mobile-1.png",
+    logo: "/logos/kasperjanowski.svg",
   },
 ] as const;
 

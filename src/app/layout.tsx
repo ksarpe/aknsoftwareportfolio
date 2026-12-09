@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 
-/** One clean grotesk for the whole page — nothing else competes with the phone. */
-const body = Geist({
+/** One sturdy, slightly editorial grotesk for the whole site — nothing else competes with the phone. */
+const body = Schibsted_Grotesk({
   variable: "--font-body",
   subsets: ["latin", "latin-ext"],
 });

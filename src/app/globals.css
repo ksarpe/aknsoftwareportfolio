@@ -8,10 +8,9 @@
   box-sizing: border-box;
 }
 
-html,
-body {
-  height: 100%;
-  overflow: hidden;
+/* The home page scrolls stop by stop: each flick or swipe lands on the next snap point. */
+html:has(.scrolly) {
+  scroll-snap-type: y mandatory;
 }
 
 body {
@@ -27,12 +26,29 @@ body {
   color: #fff;
 }
 
-/* ══ One black screen, nothing scrolls ═══════════════════════════════ */
+/* ══ One black screen, pinned while the page scrolls under it ═══════ */
+.scrolly {
+  position: relative;
+  /* One screen of scrolling per stop, plus the screen itself. */
+  height: calc((var(--stops) + 1) * 100vh);
+}
+
+.snap-point {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 100vh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  pointer-events: none;
+}
+
 .stage {
-  position: fixed;
-  inset: 0;
+  position: sticky;
+  top: 0;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  height: 100dvh;
   padding: 28px 36px;
   background: #000;
   color: #f2f2f2;
@@ -57,33 +73,6 @@ body {
   user-select: none;
 }
 
-.stage-bar {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  font-size: 13px;
-  letter-spacing: 0.01em;
-  color: #6b6b6b;
-  animation: stage-fade 1.4s 0.5s ease both;
-}
-
-.stage-brand {
-  color: #f2f2f2;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.stage-link {
-  transition: color 0.25s ease;
-}
-.stage-link:hover {
-  color: #f2f2f2;
-}
-
 .stage-center {
   position: relative;
   z-index: 1;
@@ -105,7 +94,13 @@ body {
 
 /* ── Hero copy (left) ── */
 .hero-copy {
+  position: relative;
+  z-index: 2;
   max-width: 680px;
+}
+
+/* The load fade lives on an inner box: the outer one fades with the scroll. */
+.hero-copy-in {
   animation: stage-fade 1.4s 0.3s ease both;
 }
 
@@ -186,9 +181,15 @@ body {
   gap: 36px;
 }
 
+/* Moves, straightens and grows as one piece when the phone comes up close. */
+.phone-zoom {
+  position: relative;
+  z-index: 1;
+}
+
 .stage-glow {
   position: absolute;
-  top: 45%;
+  top: 50%;
   left: 50%;
   width: min(80vmin, 760px);
   aspect-ratio: 1;
@@ -209,10 +210,9 @@ body {
     phone-float 9s 1.6s ease-in-out infinite;
 }
 
-/* Phone and scroll arrow share this tilted plane. */
+/* Phone and scroll arrow share this plane; its tilt follows the scroll. */
 .phone-plane {
   position: relative;
-  transform: perspective(2200px) rotateX(10deg) rotateY(-18deg) rotateZ(9deg);
   transform-style: preserve-3d;
 }
 
@@ -259,25 +259,19 @@ body {
   background: #060607;
 }
 
-/* One project per screen; the wheel or a swipe snaps to the next. */
-.phone-scroll {
+/* All projects stacked, one per screen; the page scroll slides the stack up. */
+.phone-track {
   position: absolute;
-  inset: 0;
-  overflow-y: auto;
-  scroll-snap-type: y mandatory;
-  overscroll-behavior: contain;
-  scrollbar-width: none;
-  outline: none;
-}
-.phone-scroll::-webkit-scrollbar {
-  display: none;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .phone-page {
   position: relative;
-  height: 100%;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+  flex: 1 1 0;
 }
 
 .phone-shot {
@@ -396,60 +390,7 @@ body {
   background: #f2f2f2;
 }
 
-/* ── Project strip — endless, slow, pauses on hover ── */
-.strip {
-  position: relative;
-  z-index: 2;
-  overflow: hidden;
-  margin: 0 -36px;
-  padding: 6px 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
-  animation: stage-fade 1.4s 0.8s ease both;
-}
-
-.strip-track {
-  display: flex;
-  width: max-content;
-  animation: strip-slide 60s linear infinite;
-}
-.strip:hover .strip-track {
-  animation-play-state: paused;
-}
-
-.strip-half {
-  display: flex;
-  flex-shrink: 0;
-}
-
-.strip-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 28px;
-  font-size: 13px;
-  letter-spacing: 0.01em;
-  color: #6b6b6b;
-  white-space: nowrap;
-  transition: color 0.25s ease;
-}
-.strip-link:hover,
-.strip-link:focus-visible {
-  color: #f2f2f2;
-}
-
-.strip-arrow {
-  font-size: 11px;
-  opacity: 0.6;
-}
-
 /* ── Keyframes ── */
-@keyframes strip-slide {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @keyframes cue-dot {
   0% {
     transform: translateY(0);
@@ -476,13 +417,14 @@ body {
   }
 }
 
+/* --bob goes from 1 to 0 as the phone comes up close, so the float settles. */
 @keyframes phone-float {
   0%,
   100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-14px);
+    transform: translateY(calc(var(--bob, 1) * -14px));
   }
 }
 
@@ -495,17 +437,16 @@ body {
   }
 }
 
-/* Narrow screens: copy on top, phone below — still one screen, no scroll. */
+/* Narrow screens: copy on top, phone below, both on one screen. */
 @media (max-width: 900px) {
   .stage-center {
     grid-template-columns: 1fr;
     grid-template-rows: auto minmax(0, 1fr);
     justify-items: center;
     gap: 20px;
-    padding: 20px 0 0;
     text-align: center;
   }
-  .hero-copy {
+  .hero-copy-in {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -545,12 +486,6 @@ body {
   .stage {
     padding: 20px 16px;
   }
-  .stage-bar {
-    font-size: 12px;
-  }
-  .strip {
-    margin: 0 -16px;
-  }
 }
 
 /* ── Respect reduced-motion preferences ── */
@@ -561,10 +496,5 @@ body {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-  }
-
-  /* Keep the project strip still instead of jumping to its end. */
-  .strip-track {
-    animation: none !important;
   }
 }
